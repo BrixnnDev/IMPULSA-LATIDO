@@ -1,4 +1,5 @@
 import Hero from '../components/Hero'
+import Brands from '../components/Brands'
 import About from '../components/About'
 import Causes from '../components/Causes'
 import Impact from '../components/Impact'
@@ -10,6 +11,7 @@ export default function Home() {
     <>
       <main>
         <Hero />
+        <Brands />
         <About />
         <Causes />
         <Impact />

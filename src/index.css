@@ -89,7 +89,28 @@ body {
   animation: shimmer 6s linear infinite;
 }
 
+.brands-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.brands-marquee {
+  animation: brands-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+.brands-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes brands-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .animate-float, .animate-float-delayed, .shimmer-text { animation: none !important; }
+  .brands-marquee { animation: none !important; will-change: auto; }
+  .brands-duplicate { display: none; }
 }
