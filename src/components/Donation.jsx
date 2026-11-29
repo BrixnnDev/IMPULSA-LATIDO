@@ -5,10 +5,13 @@ import { SiPaypal, SiMercadopago } from 'react-icons/si'
 import { useSearchParams } from 'react-router-dom'
 import { useCurrency } from '../context/CurrencyContext'
 
+const maskName = (name) => name.split(' ').filter(Boolean).map((w, i) => i < 2 ? w[0] + '***' : '***').join(' ')
+
 const NEQUI_INFO = {
   id: 'nequi',
   name: 'Nequi',
-  accountName: 'Fundación Impulsa a Sanar',
+  accountName: 'BRAYAN CORREA',
+  qrName: 'IMPULSA A SANAR',
   number: '3104235342',
   qr: '/Icons/Nequi%20QR.svg',
   color: 'bg-[#200020]',
@@ -18,7 +21,7 @@ const NEQUI_INFO = {
 const NU_INFO = {
   id: 'nu',
   name: 'Nu',
-  accountName: 'Fundación Impulsa a Sanar',
+  accountName: 'BRAYAN CORREA',
   number: '3017373781',
   qr: '/Icons/Nu%20QR.svg',
   color: 'bg-[#4A148C]',
@@ -210,7 +213,10 @@ function PaymentGateway({ open, onClose, amount, format, frequency, method, meth
                       </div>
                       <div className="space-y-3">
                         <CopyField label={`Número ${transferMethod.name}`} value={transferMethod.number} />
-                        <CopyField label="A nombre de" value={transferMethod.accountName} />
+                        <CopyField label="A nombre de" value={maskName(transferMethod.accountName)} />
+                        {transferMethod.qrName && (
+                          <p className="text-xs text-brand-ink/55 text-center">QR a nombre de <span className="font-semibold text-brand-primary">{transferMethod.qrName}</span></p>
+                        )}
                       </div>
                       <button type="button" onClick={process} className={`w-full inline-flex items-center justify-center gap-2 text-white px-6 py-4 rounded-xl font-bold hover:opacity-95 ${transferMethod.color}`}>
                         <FiSmartphone /> Ya realicé la transferencia
