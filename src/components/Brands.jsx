@@ -1,42 +1,39 @@
 import { motion } from 'framer-motion'
-import { FiDroplet, FiGlobe, FiSun, FiZap, FiCoffee, FiPackage, FiStar, FiHeart, FiAward, FiSmile, FiWind, FiTrendingUp } from 'react-icons/fi'
+import { FiSmile, FiTrendingUp } from 'react-icons/fi'
 
 const brands = [
-  { name: 'Coca-Cola', category: 'Gaseosa', color: '#D62828', icon: FiDroplet, mark: 'italic' },
-  { name: 'Pepsi', category: 'Gaseosa', color: '#0B3E91', icon: FiGlobe },
-  { name: 'Sprite', category: 'Refresco', color: '#2E9E4F', icon: FiWind },
-  { name: 'Fanta', category: 'Gaseosa', color: '#F47B20', icon: FiSun },
-  { name: 'Gatorade', category: 'Hidratación', color: '#F26522', icon: FiZap },
-  { name: 'Cristal', category: 'Agua', color: '#1D9BD1', icon: FiDroplet },
-  { name: 'Hit', category: 'Jugos', color: '#E8A400', icon: FiSun },
-  { name: 'Alpina', category: 'Lácteos', color: '#1E5AA8', icon: FiHeart },
-  { name: 'Bimbo', category: 'Panadería', color: '#2B5FA8', icon: FiPackage },
-  { name: 'Juan Valdez', category: 'Café', color: '#7A4B2A', icon: FiCoffee },
-  { name: 'Pony Malta', category: 'Malta', color: '#C99A00', icon: FiStar },
-  { name: 'Nestlé', category: 'Alimentos', color: '#8A5A3B', icon: FiAward },
+  { name: 'Coca-Cola', category: 'Gaseosa', color: '#D62828', logo: '/Icons/Coca%20Cola.jpg' },
+  { name: 'Pepsi', category: 'Gaseosa', color: '#0B3E91', logo: '/Icons/Pepsi.jpg' },
+  { name: 'Sprite', category: 'Refresco', color: '#2E9E4F', logo: '/Icons/Sprite.jpg' },
+  { name: 'Fanta', category: 'Gaseosa', color: '#F47B20', logo: '/Icons/Fanta.jpg' },
+  { name: 'Gatorade', category: 'Hidratación', color: '#F26522', logo: '/Icons/Gatorade.jpg' },
+  { name: 'Cristal', category: 'Agua', color: '#1D9BD1', logo: '/Icons/Agua%20Cristal.jpg' },
+  { name: 'Hit', category: 'Jugos', color: '#E8A400', logo: '/Icons/Hit.jpg' },
+  { name: 'Alpina', category: 'Lácteos', color: '#1E5AA8', logo: '/Icons/Alpin.jpg' },
+  { name: 'Bimbo', category: 'Panadería', color: '#2B5FA8', logo: '/Icons/Bimbo.jpg' },
+  { name: 'Juan Valdez', category: 'Café', color: '#7A4B2A', logo: '/Icons/Juan%20Valdez.jpg' },
+  { name: 'Pony Malta', category: 'Malta', color: '#C99A00', logo: '/Icons/Pony%20Malta.jpg' },
+  { name: 'Nestlé', category: 'Alimentos', color: '#8A5A3B', logo: '/Icons/Nestle.jpg' },
 ]
 
 function BrandCard({ brand }) {
-  const Icon = brand.icon
   return (
-    <div className="glass rounded-2xl px-5 py-4 min-w-[180px] flex items-center gap-3 shrink-0 hover:-translate-y-1 transition-transform duration-300">
-      <span
-        className="w-11 h-11 rounded-xl text-white flex items-center justify-center shrink-0 shadow-sm"
-        style={{ backgroundColor: brand.color }}
-      >
-        <Icon size={20} />
-      </span>
-      <div className="min-w-0">
-        <p
-          className={`font-extrabold text-lg leading-none truncate ${brand.mark ?? ''}`}
-          style={{ color: brand.color }}
-        >
-          {brand.name}
-        </p>
-        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-ink/50 mt-1.5">
-          {brand.category}
-        </p>
+    <div className="glass rounded-2xl px-5 py-4 min-w-[180px] flex flex-col items-center justify-center gap-3 shrink-0 hover:-translate-y-1 transition-transform duration-300">
+      <div className="h-14 w-full flex items-center justify-center bg-white/75 rounded-xl px-3">
+        <img
+          src={brand.logo}
+          alt={`Logo de ${brand.name}`}
+          className="max-h-10 w-auto max-w-full object-contain mix-blend-multiply"
+          width="120"
+          height="48"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
+      <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-brand-ink/55">
+        <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: brand.color }} />
+        {brand.category}
+      </p>
     </div>
   )
 }
