@@ -115,6 +115,9 @@ function PaymentGateway({ open, onClose, amount, format, frequency, method, meth
     setTimeout(() => setStep('done'), 1600)
   }
 
+  const safeAmount = Number.isFinite(amount) && amount > 0 ? amount : 0
+  const displayAmount = format ? format(safeAmount) : safeAmount
+
 
 
   return (
@@ -140,7 +143,7 @@ function PaymentGateway({ open, onClose, amount, format, frequency, method, meth
               <div>
                 <p className="text-xs font-bold text-brand-action uppercase tracking-wider">Pasarela de pago segura</p>
                 <h3 className="font-display text-xl sm:text-2xl font-bold text-brand-primary">
-                  {frequency === 'monthly' ? 'Suscripción mensual' : 'Donación'} · {format(amount)}
+                  {frequency === 'monthly' ? 'Suscripción mensual' : 'Donación'} · {displayAmount}
                 </h3>
               </div>
               <button type="button" onClick={onClose} className="w-10 h-10 rounded-xl bg-white border border-brand-primary/10 text-brand-primary flex items-center justify-center hover:bg-brand-primarySoft" aria-label="Cerrar">
@@ -164,7 +167,7 @@ function PaymentGateway({ open, onClose, amount, format, frequency, method, meth
                   </div>
                   <h4 className="font-display text-2xl font-bold text-brand-primary mb-2">¡Gracias por impulsar esperanza!</h4>
                   <p className="text-brand-ink/75 max-w-md mx-auto">
-                    {frequency === 'monthly' ? 'Tu suscripción mensual' : 'Tu donación'} de <span className="font-bold text-brand-action">{format(amount)}</span> por {methodName} fue registrada correctamente.
+                    {frequency === 'monthly' ? 'Tu suscripción mensual' : 'Tu donación'} de <span className="font-bold text-brand-action">{displayAmount}</span> por {methodName} fue registrada correctamente.
                   </p>
                   <p className="text-xs text-brand-ink/55 mt-4">Esta es una confirmación de demostración. Con una pasarela real recibirás confirmación automática del proveedor.</p>
                   <button type="button" onClick={onClose} className="mt-7 inline-flex items-center gap-2 bg-brand-primary text-white px-6 py-3 rounded-xl font-bold hover:bg-[#0d1628]">
@@ -183,7 +186,7 @@ function PaymentGateway({ open, onClose, amount, format, frequency, method, meth
                       <div className="flex justify-between gap-3"><span className="text-white/70">Fundación</span><span className="font-semibold text-right">Impulsa a Sanar</span></div>
                       <div className="border-t border-white/15 pt-3 flex justify-between gap-3 items-end">
                         <span className="text-white/70">Total</span>
-                        <span className="font-display text-2xl font-bold text-white">{format(amount)}</span>
+                        <span className="font-display text-2xl font-bold text-white">{displayAmount}</span>
                       </div>
                     </div>
                   </div>
@@ -235,7 +238,7 @@ function PaymentGateway({ open, onClose, amount, format, frequency, method, meth
                         </div>
                       </div>
                       <button type="submit" className="w-full inline-flex items-center justify-center gap-2 bg-brand-action hover:bg-[#b91f1f] text-white px-6 py-4 rounded-xl font-bold shadow-lg shadow-brand-action/25">
-                        <FiCreditCard /> Pagar {format(amount)}
+                        <FiCreditCard /> Pagar {displayAmount}
                       </button>
                     </form>
                   )}
