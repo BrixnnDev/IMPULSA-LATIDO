@@ -7,7 +7,7 @@ const brands = [
   { name: 'Sprite', logo: '/Icons/Sprite.jpg' },
   { name: 'Fanta', logo: '/Icons/Fanta.jpg' },
   { name: 'Gatorade', logo: '/Icons/Gatorade.jpg' },
-  { name: 'Cristal', logo: '/Icons/Agua%20Cristal.jpg' },
+  { name: 'Cristal', logo: '/Icons/Agua%20Cristal.jpg', portrait: true },
   { name: 'Hit', logo: '/Icons/Hit.jpg' },
   { name: 'Alpina', logo: '/Icons/Alpin.jpg' },
   { name: 'Bimbo', logo: '/Icons/Bimbo.jpg' },
@@ -18,14 +18,16 @@ const brands = [
 
 function BrandCard({ brand }) {
   return (
-    <div className="glass rounded-2xl min-w-[230px] h-32 flex items-center justify-center p-5 shrink-0 hover:-translate-y-1 transition-transform duration-300">
+    <div className="flex shrink-0 items-center justify-center p-1">
       <img
         src={brand.logo}
         alt={`Logo de ${brand.name}`}
         title={brand.name}
-        className="max-h-20 w-auto max-w-full object-contain mix-blend-multiply"
-        width="160"
-        height="80"
+        className={`h-32 w-32 rounded-full bg-white ring-1 ring-brand-primary/10 shadow-md transition-transform duration-300 hover:scale-105 sm:h-36 sm:w-36 ${
+          brand.portrait ? 'object-contain p-2' : 'object-cover'
+        } mix-blend-multiply`}
+        width="144"
+        height="144"
         loading="lazy"
         decoding="async"
       />
@@ -35,7 +37,7 @@ function BrandCard({ brand }) {
 
 function BrandRow({ duplicate = false }) {
   return (
-    <div className={`flex gap-4 pr-4 ${duplicate ? 'brands-duplicate' : ''}`} aria-hidden={duplicate ? 'true' : undefined}>
+    <div className={`flex gap-6 pr-6 ${duplicate ? 'brands-duplicate' : ''}`} aria-hidden={duplicate ? 'true' : undefined}>
       {brands.map((brand) => (
         <BrandCard key={brand.name} brand={brand} />
       ))}
