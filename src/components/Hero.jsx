@@ -34,12 +34,12 @@ export default function Hero() {
           </span>
 
           <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.05] text-brand-primary">
-            Cada donación impulsa un nuevo{' '}
-            <span className="shimmer-text">latido</span>
+            Cada donación impulsa una nueva{' '}
+            <span className="shimmer-text">esperanza</span>
           </h1>
 
           <p className="mt-6 text-lg text-brand-ink/80 max-w-xl leading-relaxed">
-            En Impulsa Latido conectamos corazones generosos con causas reales.
+            En Impulsa a Sanar conectamos corazones generosos con causas reales.
             Cada aporte, desde <span className="font-bold text-brand-action">{format(cfg.min)}</span>,
             alimenta, educa y devuelve la esperanza a quienes más lo necesitan.
           </p>

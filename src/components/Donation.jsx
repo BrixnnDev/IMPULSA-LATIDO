@@ -6,10 +6,10 @@ import { useSearchParams } from 'react-router-dom'
 import { useCurrency } from '../context/CurrencyContext'
 
 const NEQUI_INFO = {
-  accountName: 'Fundación Impulsa Latido',
-  number: '300 000 0000',
+  accountName: 'Fundación Impulsa a Sanar',
+  number: '3104235342',
   keyType: 'Llave Bre-B',
-  keyValue: '@impulsalatido',
+  keyValue: '0093752009',
 }
 
 const methods = [
@@ -103,9 +103,7 @@ function PaymentGateway({ open, onClose, amount, format, frequency, method, meth
     setTimeout(() => setStep('done'), 1600)
   }
 
-  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&color=14213D&data=${encodeURIComponent(
-    `Nequi|${NEQUI_INFO.accountName}|${NEQUI_INFO.number}|${NEQUI_INFO.keyValue}|Monto:${format(amount)}`
-  )}`
+  const qrUrl = '/Icons/qr-breb.png'
 
   return (
     <AnimatePresence>
@@ -152,7 +150,7 @@ function PaymentGateway({ open, onClose, amount, format, frequency, method, meth
                   <div className="w-16 h-16 rounded-full bg-green-100 text-green-600 flex items-center justify-center mx-auto mb-5">
                     <FiCheckCircle size={34} />
                   </div>
-                  <h4 className="font-display text-2xl font-bold text-brand-primary mb-2">¡Gracias por impulsar un latido!</h4>
+                  <h4 className="font-display text-2xl font-bold text-brand-primary mb-2">¡Gracias por impulsar esperanza!</h4>
                   <p className="text-brand-ink/75 max-w-md mx-auto">
                     {frequency === 'monthly' ? 'Tu suscripción mensual' : 'Tu donación'} de <span className="font-bold text-brand-action">{format(amount)}</span> por {methodName} fue registrada correctamente.
                   </p>
@@ -170,7 +168,7 @@ function PaymentGateway({ open, onClose, amount, format, frequency, method, meth
                     <div className="space-y-2.5 text-sm">
                       <div className="flex justify-between gap-3"><span className="text-white/70">Tipo</span><span className="font-semibold">{frequency === 'monthly' ? 'Mensual' : 'Una vez'}</span></div>
                       <div className="flex justify-between gap-3"><span className="text-white/70">Método</span><span className="font-semibold">{methodName}</span></div>
-                      <div className="flex justify-between gap-3"><span className="text-white/70">Fundación</span><span className="font-semibold text-right">Impulsa Latido</span></div>
+                      <div className="flex justify-between gap-3"><span className="text-white/70">Fundación</span><span className="font-semibold text-right">Impulsa a Sanar</span></div>
                       <div className="border-t border-white/15 pt-3 flex justify-between gap-3 items-end">
                         <span className="text-white/70">Total</span>
                         <span className="font-display text-2xl font-bold text-white">{format(amount)}</span>
@@ -192,7 +190,7 @@ function PaymentGateway({ open, onClose, amount, format, frequency, method, meth
                     <div className="space-y-4">
                       <p className="text-sm text-brand-ink/75">Escanea el QR o usa la llave/número para transferir desde Nequi. Luego confirma tu donación.</p>
                       <div className="bg-white p-3 rounded-2xl border border-brand-primary/10 shadow-sm w-fit mx-auto">
-                        <img src={qrUrl} alt="QR de donación Nequi Impulsa Latido" className="w-[180px] h-[180px]" loading="lazy" />
+                        <img src={qrUrl} alt="QR de donación Nequi Impulsa a Sanar" className="w-[180px] h-[180px]" loading="lazy" />
                       </div>
                       <div className="space-y-3">
                         <CopyField label="Cuenta Nequi" value={NEQUI_INFO.number} />
@@ -236,7 +234,7 @@ function PaymentGateway({ open, onClose, amount, format, frequency, method, meth
                       <div className="rounded-2xl bg-white/70 border border-white p-5">
                         <p className="font-bold text-brand-primary mb-2">Continuar con {methodName}</p>
                         <p className="text-sm text-brand-ink/75 leading-relaxed">
-                          Serás redirigido a {methodName} para completar tu {frequency === 'monthly' ? 'suscripción' : 'donación'} de forma segura. Al finalizar, volverás a Impulsa Latido.
+                          Serás redirigido a {methodName} para completar tu {frequency === 'monthly' ? 'suscripción' : 'donación'} de forma segura. Al finalizar, volverás a Impulsa a Sanar.
                         </p>
                       </div>
                       <button type="button" onClick={process} className={`w-full inline-flex items-center justify-center gap-2 text-white px-6 py-4 rounded-xl font-bold ${method === 'paypal' ? 'bg-[#003087]' : 'bg-[#009EE3]'}`}>
@@ -298,9 +296,7 @@ export default function Donation() {
     setGatewayOpen(true)
   }
 
-  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=10&color=14213D&data=${encodeURIComponent(
-    `Nequi|${NEQUI_INFO.accountName}|${NEQUI_INFO.number}|${NEQUI_INFO.keyValue}`
-  )}`
+  const qrUrl = '/Icons/qr-breb.png'
 
   return (
     <section id="donar" className="py-24 relative bg-gradient-to-b from-brand-primarySoft/20 to-brand-bg overflow-hidden">
@@ -527,11 +523,11 @@ export default function Donation() {
                 <p className="text-xs text-brand-ink/60 mb-4">Escanéalo desde Nequi para donar</p>
                 <img
                   src={qrUrl}
-                  alt="QR de donación Nequi - Fundación Impulsa Latido"
+                  alt="QR de donación Nequi - Fundación Impulsa a Sanar"
                   className="w-full max-w-[240px] mx-auto rounded-xl border border-brand-primary/10"
                   loading="lazy"
                 />
-                <p className="text-xs text-brand-ink/55 mt-4">Impulsa Latido · Nequi</p>
+                <p className="text-xs text-brand-ink/55 mt-4">Impulsa a Sanar · Nequi</p>
               </div>
             </div>
           </div>

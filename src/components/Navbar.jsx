@@ -61,7 +61,7 @@ export default function Navbar() {
             </span>
             <div className="leading-tight">
               <p className="text-lg sm:text-xl font-bold text-brand-primary tracking-wide">
-                Impulsa Latido
+                Impulsa a Sanar
               </p>
               <p className="font-display text-[11px] tracking-[0.2em] uppercase text-brand-action font-semibold">
                 Fundación

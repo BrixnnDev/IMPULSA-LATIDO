@@ -1,6 +1,6 @@
-# IMPULSA-LATIDO
+# IMPULSA-A-SANAR
 
-Landing site para la fundación **Impulsa Latido**.
+Landing site para la fundación **Impulsa a Sanar**.
 
 ## Stack
 - React + Vite

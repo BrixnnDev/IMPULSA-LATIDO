@@ -37,7 +37,7 @@ export default function Footer() {
                 <Logo className="w-9 h-9" />
               </span>
               <div className="leading-tight">
-                <p className="font-display text-xl font-bold text-white">Impulsa Latido</p>
+                <p className="font-display text-xl font-bold text-white">Impulsa a Sanar</p>
                 <p className="text-[11px] tracking-[0.2em] uppercase text-brand-accent font-semibold">Fundación</p>
               </div>
             </a>
@@ -80,8 +80,8 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <FiMail className="text-brand-accent shrink-0" />
-                <a href="mailto:hola@impulsalatido.org" className="hover:text-brand-accent transition-colors">
-                  hola@impulsalatido.org
+                <a href="mailto:hola@impulsaasanar.org" className="hover:text-brand-accent transition-colors">
+                  hola@impulsaasanar.org
                 </a>
               </li>
               <li className="flex items-center gap-3">
@@ -109,7 +109,7 @@ export default function Footer() {
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white/60">
-          <p>© {new Date().getFullYear()} Impulsa Latido Fundación. Todos los derechos reservados.</p>
+          <p>© {new Date().getFullYear()} Impulsa a Sanar Fundación. Todos los derechos reservados.</p>
           <p>Hecho con <span className="text-brand-accent">♥</span> por una causa solidaria.</p>
         </div>
       </div>

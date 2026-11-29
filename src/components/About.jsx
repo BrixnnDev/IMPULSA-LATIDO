@@ -73,7 +73,7 @@ export default function About() {
             </h2>
             <p className="mt-5 text-brand-ink/80 leading-relaxed text-lg">
               Nacimos del deseo de hacer que la solidaridad sea simple, transparente y cercana.
-              En Impulsa Latido trabajamos de la mano con comunidades, voluntarios y donantes para
+              En Impulsa a Sanar trabajamos de la mano con comunidades, voluntarios y donantes para
               que cada aporte llegue donde más se necesita.
             </p>
 

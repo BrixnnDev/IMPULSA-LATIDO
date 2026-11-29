@@ -44,7 +44,7 @@ export default function WhyDonate() {
             Confianza y transparencia
           </span>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-primary">
-            ¿Por qué donar con Impulsa Latido?
+            ¿Por qué donar con Impulsa a Sanar?
           </h2>
           <p className="mt-4 text-brand-ink/75 text-lg">
             Tu generosidad merece seguridad, claridad y resultados. Aquí te contamos por qué donar con nosotros marca la diferencia.
