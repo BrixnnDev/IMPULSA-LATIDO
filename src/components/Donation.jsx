@@ -7,9 +7,16 @@ import { useCurrency } from '../context/CurrencyContext'
 
 const NEQUI_INFO = {
   accountName: 'Fundación Impulsa a Sanar',
-  number: '3104235342',
-  keyType: 'Llave Bre-B',
-  keyValue: '0093752009',
+  number: '3017373781',
+  keyType: 'Nequi',
+  keyValue: '3017373781',
+  qr: '/Icons/Nequi%20QR.svg',
+}
+
+const NU_INFO = {
+  accountName: 'Fundación Impulsa a Sanar',
+  name: 'Nu',
+  qr: '/Icons/Nu%20QR.svg',
 }
 
 const methods = [
@@ -103,7 +110,7 @@ function PaymentGateway({ open, onClose, amount, format, frequency, method, meth
     setTimeout(() => setStep('done'), 1600)
   }
 
-  const qrUrl = '/Icons/qr-breb.png'
+  const qrUrl = NEQUI_INFO.qr
 
   return (
     <AnimatePresence>
@@ -194,7 +201,6 @@ function PaymentGateway({ open, onClose, amount, format, frequency, method, meth
                       </div>
                       <div className="space-y-3">
                         <CopyField label="Cuenta Nequi" value={NEQUI_INFO.number} />
-                        <CopyField label={NEQUI_INFO.keyType} value={NEQUI_INFO.keyValue} />
                         <CopyField label="A nombre de" value={NEQUI_INFO.accountName} />
                       </div>
                       <button type="button" onClick={process} className="w-full inline-flex items-center justify-center gap-2 bg-[#200020] text-white px-6 py-4 rounded-xl font-bold hover:opacity-95">
@@ -296,7 +302,7 @@ export default function Donation() {
     setGatewayOpen(true)
   }
 
-  const qrUrl = '/Icons/qr-breb.png'
+  const qrUrl = NEQUI_INFO.qr
 
   return (
     <section id="donar" className="py-24 relative bg-gradient-to-b from-brand-primarySoft/20 to-brand-bg overflow-hidden">
@@ -500,34 +506,41 @@ export default function Donation() {
         >
           <div className="max-w-3xl mb-8">
             <span className="inline-block text-brand-action font-bold text-sm tracking-wider uppercase mb-3">Transferencias</span>
-            <h3 className="font-display text-2xl sm:text-3xl font-bold text-brand-primary mb-3">Donar por transferencia Nequi</h3>
+            <h3 className="font-display text-2xl sm:text-3xl font-bold text-brand-primary mb-3">Donar por transferencia o QR</h3>
             <p className="text-brand-ink/75 leading-relaxed">
-              También puedes donar directamente por transferencia. Usa el número, la llave Bre-B o escanea el QR de la fundación desde tu app Nequi.
+              También puedes donar directamente escaneando nuestros QR o usando el número de Nequi. A nombre de <span className="font-semibold text-brand-primary">{NEQUI_INFO.accountName}</span>.
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-5 gap-8 items-start">
-            <div className="lg:col-span-3 space-y-4">
-              <CopyField label="Cuenta Nequi" value={NEQUI_INFO.number} />
-              <CopyField label={NEQUI_INFO.keyType} value={NEQUI_INFO.keyValue} />
-              <CopyField label="Nombre" value={NEQUI_INFO.accountName} />
-              <div className="bg-brand-primarySoft/50 border border-brand-primary/10 rounded-xl p-4 text-sm text-brand-ink/75">
-                <p className="font-semibold text-brand-primary mb-1">Importante</p>
-                <p>Después de transferir, puedes escribirnos por nuestros canales para confirmar tu donación y recibir tu soporte.</p>
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="bg-white rounded-3xl border border-brand-primary/10 p-6 shadow-sm text-center">
+              <p className="font-display text-2xl font-bold text-brand-primary mb-1">Nequi</p>
+              <p className="text-sm text-brand-ink/65 mb-4">Escanea el QR o transfiere al número</p>
+              <img
+                src={NEQUI_INFO.qr}
+                alt="QR Nequi - Fundación Impulsa a Sanar"
+                className="w-full max-w-[260px] mx-auto rounded-2xl border border-brand-primary/10"
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="mt-5 text-left">
+                <CopyField label="Número Nequi" value={NEQUI_INFO.number} />
               </div>
             </div>
 
-            <div className="lg:col-span-2">
-              <div className="bg-white rounded-3xl border border-brand-primary/10 p-5 shadow-sm text-center">
-                <p className="font-bold text-brand-primary mb-1">QR de la fundación</p>
-                <p className="text-xs text-brand-ink/60 mb-4">Escanéalo desde Nequi para donar</p>
-                <img
-                  src={qrUrl}
-                  alt="QR de donación Nequi - Fundación Impulsa a Sanar"
-                  className="w-full max-w-[240px] mx-auto rounded-xl border border-brand-primary/10"
-                  loading="lazy"
-                />
-                <p className="text-xs text-brand-ink/55 mt-4">Impulsa a Sanar · Nequi</p>
+            <div className="bg-white rounded-3xl border border-brand-primary/10 p-6 shadow-sm text-center">
+              <p className="font-display text-2xl font-bold text-brand-primary mb-1">Nu</p>
+              <p className="text-sm text-brand-ink/65 mb-4">Escanea el QR para donar</p>
+              <img
+                src={NU_INFO.qr}
+                alt="QR Nu - Fundación Impulsa a Sanar"
+                className="w-full max-w-[260px] mx-auto rounded-2xl border border-brand-primary/10"
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="mt-5 bg-brand-primarySoft/50 border border-brand-primary/10 rounded-xl p-4 text-sm text-brand-ink/75 text-left">
+                <p className="font-semibold text-brand-primary mb-1">Donación por QR</p>
+                <p>Escanea el código desde tu app Nu para realizar la transferencia a la fundación.</p>
               </div>
             </div>
           </div>
