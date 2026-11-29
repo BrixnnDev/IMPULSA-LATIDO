@@ -2,38 +2,33 @@ import { motion } from 'framer-motion'
 import { FiSmile, FiTrendingUp } from 'react-icons/fi'
 
 const brands = [
-  { name: 'Coca-Cola', category: 'Gaseosa', color: '#D62828', logo: '/Icons/Coca%20Cola.jpg' },
-  { name: 'Pepsi', category: 'Gaseosa', color: '#0B3E91', logo: '/Icons/Pepsi.jpg' },
-  { name: 'Sprite', category: 'Refresco', color: '#2E9E4F', logo: '/Icons/Sprite.jpg' },
-  { name: 'Fanta', category: 'Gaseosa', color: '#F47B20', logo: '/Icons/Fanta.jpg' },
-  { name: 'Gatorade', category: 'Hidratación', color: '#F26522', logo: '/Icons/Gatorade.jpg' },
-  { name: 'Cristal', category: 'Agua', color: '#1D9BD1', logo: '/Icons/Agua%20Cristal.jpg' },
-  { name: 'Hit', category: 'Jugos', color: '#E8A400', logo: '/Icons/Hit.jpg' },
-  { name: 'Alpina', category: 'Lácteos', color: '#1E5AA8', logo: '/Icons/Alpin.jpg' },
-  { name: 'Bimbo', category: 'Panadería', color: '#2B5FA8', logo: '/Icons/Bimbo.jpg' },
-  { name: 'Juan Valdez', category: 'Café', color: '#7A4B2A', logo: '/Icons/Juan%20Valdez.jpg' },
-  { name: 'Pony Malta', category: 'Malta', color: '#C99A00', logo: '/Icons/Pony%20Malta.jpg' },
-  { name: 'Nestlé', category: 'Alimentos', color: '#8A5A3B', logo: '/Icons/Nestle.jpg' },
+  { name: 'Coca-Cola', logo: '/Icons/Coca%20Cola.jpg' },
+  { name: 'Pepsi', logo: '/Icons/Pepsi.jpg' },
+  { name: 'Sprite', logo: '/Icons/Sprite.jpg' },
+  { name: 'Fanta', logo: '/Icons/Fanta.jpg' },
+  { name: 'Gatorade', logo: '/Icons/Gatorade.jpg' },
+  { name: 'Cristal', logo: '/Icons/Agua%20Cristal.jpg' },
+  { name: 'Hit', logo: '/Icons/Hit.jpg' },
+  { name: 'Alpina', logo: '/Icons/Alpin.jpg' },
+  { name: 'Bimbo', logo: '/Icons/Bimbo.jpg' },
+  { name: 'Juan Valdez', logo: '/Icons/Juan%20Valdez.jpg' },
+  { name: 'Pony Malta', logo: '/Icons/Pony%20Malta.jpg' },
+  { name: 'Nestlé', logo: '/Icons/Nestle.jpg' },
 ]
 
 function BrandCard({ brand }) {
   return (
-    <div className="glass rounded-2xl px-5 py-4 min-w-[180px] flex flex-col items-center justify-center gap-3 shrink-0 hover:-translate-y-1 transition-transform duration-300">
-      <div className="h-14 w-full flex items-center justify-center bg-white/75 rounded-xl px-3">
-        <img
-          src={brand.logo}
-          alt={`Logo de ${brand.name}`}
-          className="max-h-10 w-auto max-w-full object-contain mix-blend-multiply"
-          width="120"
-          height="48"
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-      <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-brand-ink/55">
-        <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: brand.color }} />
-        {brand.category}
-      </p>
+    <div className="glass rounded-2xl min-w-[230px] h-32 flex items-center justify-center p-5 shrink-0 hover:-translate-y-1 transition-transform duration-300">
+      <img
+        src={brand.logo}
+        alt={`Logo de ${brand.name}`}
+        title={brand.name}
+        className="max-h-20 w-auto max-w-full object-contain mix-blend-multiply"
+        width="160"
+        height="80"
+        loading="lazy"
+        decoding="async"
+      />
     </div>
   )
 }
