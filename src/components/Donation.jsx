@@ -117,6 +117,7 @@ function PaymentGateway({ open, onClose, amount, format, frequency, method, meth
 
   const safeAmount = Number.isFinite(amount) && amount > 0 ? amount : 0
   const displayAmount = format ? format(safeAmount) : safeAmount
+  const transferMethod = method === 'nequi' ? NEQUI_INFO : method === 'nu' ? NU_INFO : null
 
 
 
