@@ -7,15 +7,16 @@ import { useCurrency } from '../context/CurrencyContext'
 
 const NEQUI_INFO = {
   accountName: 'Fundación Impulsa a Sanar',
-  number: '3017373781',
+  number: '3104235342',
   keyType: 'Nequi',
-  keyValue: '3017373781',
+  keyValue: '3104235342',
   qr: '/Icons/Nequi%20QR.svg',
 }
 
 const NU_INFO = {
   accountName: 'Fundación Impulsa a Sanar',
   name: 'Nu',
+  number: '3017373781',
   qr: '/Icons/Nu%20QR.svg',
 }
 
@@ -530,7 +531,7 @@ export default function Donation() {
 
             <div className="bg-white rounded-3xl border border-brand-primary/10 p-6 shadow-sm text-center">
               <p className="font-display text-2xl font-bold text-brand-primary mb-1">Nu</p>
-              <p className="text-sm text-brand-ink/65 mb-4">Escanea el QR para donar</p>
+              <p className="text-sm text-brand-ink/65 mb-4">Escanea el QR o transfiere al número</p>
               <img
                 src={NU_INFO.qr}
                 alt="QR Nu - Fundación Impulsa a Sanar"
@@ -538,9 +539,8 @@ export default function Donation() {
                 loading="lazy"
                 decoding="async"
               />
-              <div className="mt-5 bg-brand-primarySoft/50 border border-brand-primary/10 rounded-xl p-4 text-sm text-brand-ink/75 text-left">
-                <p className="font-semibold text-brand-primary mb-1">Donación por QR</p>
-                <p>Escanea el código desde tu app Nu para realizar la transferencia a la fundación.</p>
+              <div className="mt-5 text-left">
+                <CopyField label="Número Nu" value={NU_INFO.number} />
               </div>
             </div>
           </div>
