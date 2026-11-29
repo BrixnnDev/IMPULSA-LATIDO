@@ -115,7 +115,7 @@ function PaymentGateway({ open, onClose, amount, format, frequency, method, meth
     setTimeout(() => setStep('done'), 1600)
   }
 
-  const qrUrl = NEQUI_INFO.qr
+
 
   return (
     <AnimatePresence>
