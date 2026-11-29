@@ -6,29 +6,33 @@ import { useSearchParams } from 'react-router-dom'
 import { useCurrency } from '../context/CurrencyContext'
 
 const NEQUI_INFO = {
+  id: 'nequi',
+  name: 'Nequi',
   accountName: 'Fundación Impulsa a Sanar',
   number: '3104235342',
-  keyType: 'Nequi',
-  keyValue: '3104235342',
   qr: '/Icons/Nequi%20QR.svg',
+  color: 'bg-[#200020]',
+  icon: ({ className }) => <span className={`${className} font-extrabold text-[11px] tracking-tight`}>NQ</span>,
 }
 
 const NU_INFO = {
-  accountName: 'Fundación Impulsa a Sanar',
+  id: 'nu',
   name: 'Nu',
+  accountName: 'Fundación Impulsa a Sanar',
   number: '3017373781',
   qr: '/Icons/Nu%20QR.svg',
+  color: 'bg-[#4A148C]',
+  icon: ({ className }) => <span className={`${className} font-extrabold text-[11px] tracking-tight`}>Nu</span>,
 }
 
 const methods = [
   {
-    id: 'nequi',
-    name: 'Nequi',
+    ...NEQUI_INFO,
     description: 'Transferencia rápida desde tu celular',
-    color: 'bg-[#200020]',
-    icon: ({ className }) => (
-      <span className={`${className} font-extrabold text-[11px] tracking-tight`}>NQ</span>
-    ),
+  },
+  {
+    ...NU_INFO,
+    description: 'Escanea el QR y dona desde tu app Nu',
   },
   {
     id: 'paypal',
@@ -194,17 +198,17 @@ function PaymentGateway({ open, onClose, amount, format, frequency, method, meth
                     </div>
                   </div>
 
-                  {method === 'nequi' && (
+                  {transferMethod && (
                     <div className="space-y-4">
-                      <p className="text-sm text-brand-ink/75">Escanea el QR o usa la llave/número para transferir desde Nequi. Luego confirma tu donación.</p>
+                      <p className="text-sm text-brand-ink/75">Escanea el QR o transfiere al número desde tu app {transferMethod.name}. Luego confirma tu donación.</p>
                       <div className="bg-white p-3 rounded-2xl border border-brand-primary/10 shadow-sm w-fit mx-auto">
-                        <img src={qrUrl} alt="QR de donación Nequi Impulsa a Sanar" className="w-[180px] h-[180px]" loading="lazy" />
+                        <img src={transferMethod.qr} alt={`QR de donación ${transferMethod.name} Impulsa a Sanar`} className="w-[180px] h-[180px] object-contain" loading="lazy" />
                       </div>
                       <div className="space-y-3">
-                        <CopyField label="Cuenta Nequi" value={NEQUI_INFO.number} />
-                        <CopyField label="A nombre de" value={NEQUI_INFO.accountName} />
+                        <CopyField label={`Número ${transferMethod.name}`} value={transferMethod.number} />
+                        <CopyField label="A nombre de" value={transferMethod.accountName} />
                       </div>
-                      <button type="button" onClick={process} className="w-full inline-flex items-center justify-center gap-2 bg-[#200020] text-white px-6 py-4 rounded-xl font-bold hover:opacity-95">
+                      <button type="button" onClick={process} className={`w-full inline-flex items-center justify-center gap-2 text-white px-6 py-4 rounded-xl font-bold hover:opacity-95 ${transferMethod.color}`}>
                         <FiSmartphone /> Ya realicé la transferencia
                       </button>
                     </div>
@@ -302,8 +306,6 @@ export default function Donation() {
     if (!isValidAmount) return
     setGatewayOpen(true)
   }
-
-  const qrUrl = NEQUI_INFO.qr
 
   return (
     <section id="donar" className="py-24 relative bg-gradient-to-b from-brand-primarySoft/20 to-brand-bg overflow-hidden">
@@ -499,52 +501,7 @@ export default function Donation() {
           </motion.div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mt-12 glass rounded-[2rem] p-6 sm:p-8 lg:p-10"
-        >
-          <div className="max-w-3xl mb-8">
-            <span className="inline-block text-brand-action font-bold text-sm tracking-wider uppercase mb-3">Transferencias</span>
-            <h3 className="font-display text-2xl sm:text-3xl font-bold text-brand-primary mb-3">Donar por transferencia o QR</h3>
-            <p className="text-brand-ink/75 leading-relaxed">
-              También puedes donar directamente escaneando nuestros QR o usando el número de Nequi. A nombre de <span className="font-semibold text-brand-primary">{NEQUI_INFO.accountName}</span>.
-            </p>
-          </div>
 
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-white rounded-3xl border border-brand-primary/10 p-6 shadow-sm text-center">
-              <p className="font-display text-2xl font-bold text-brand-primary mb-1">Nequi</p>
-              <p className="text-sm text-brand-ink/65 mb-4">Escanea el QR o transfiere al número</p>
-              <img
-                src={NEQUI_INFO.qr}
-                alt="QR Nequi - Fundación Impulsa a Sanar"
-                className="w-full max-w-[260px] mx-auto rounded-2xl border border-brand-primary/10"
-                loading="lazy"
-                decoding="async"
-              />
-              <div className="mt-5 text-left">
-                <CopyField label="Número Nequi" value={NEQUI_INFO.number} />
-              </div>
-            </div>
-
-            <div className="bg-white rounded-3xl border border-brand-primary/10 p-6 shadow-sm text-center">
-              <p className="font-display text-2xl font-bold text-brand-primary mb-1">Nu</p>
-              <p className="text-sm text-brand-ink/65 mb-4">Escanea el QR o transfiere al número</p>
-              <img
-                src={NU_INFO.qr}
-                alt="QR Nu - Fundación Impulsa a Sanar"
-                className="w-full max-w-[260px] mx-auto rounded-2xl border border-brand-primary/10"
-                loading="lazy"
-                decoding="async"
-              />
-              <div className="mt-5 text-left">
-                <CopyField label="Número Nu" value={NU_INFO.number} />
-              </div>
-            </div>
-          </div>
-        </motion.div>
       </div>
 
       <PaymentGateway
